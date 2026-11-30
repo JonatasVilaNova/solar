@@ -92,7 +92,8 @@ As tabelas `cliente` e `simulacao` são criadas automaticamente pelo `schema.sql
 
 1. Crie um **Web Service** no Render apontando para este repositório (Runtime: **Docker**).
 2. Em **Environment**, adicione:
-   - `DB_URL` = `jdbc:postgresql://HOST:5432/postgres?sslmode=require`
+   - `DB_URL` = `jdbc:postgresql://HOST:6543/postgres?sslmode=require&prepareThreshold=0`
+     (no Supabase, use o **Transaction pooler**, porta 6543; o `prepareThreshold=0` é obrigatório nesse modo)
    - `DB_USER` = usuário do banco
    - `DB_PASSWORD` = senha do banco
 3. Faça o deploy. O Render define a variável `PORT` automaticamente.
