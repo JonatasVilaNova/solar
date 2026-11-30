@@ -53,6 +53,15 @@ class CalculadoraSolarTest {
     }
 
     @Test
+    void sobrecargaDeCalcularDaOMesmoResultado() {
+        Simulacao completa = calculadora.calcular(simulacao(TipoSistema.ON_GRID));
+        Simulacao rapida = calculadora.calcular(TipoSistema.ON_GRID, 300, 1.0);
+
+        assertEquals(completa.getQtdPaineis(), rapida.getQtdPaineis());
+        assertEquals(completa.getCustoEstimado(), rapida.getCustoEstimado());
+    }
+
+    @Test
     void rejeitaConsumoInvalido() {
         Simulacao s = simulacao(TipoSistema.ON_GRID);
         s.setConsumoMensal(0);

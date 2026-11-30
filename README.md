@@ -33,7 +33,7 @@ Trabalho da disciplina de **Programação Orientada a Objetos**.
 | **Sobrescrita** | `@Override` em `getNome()`, `getPerdas()`, `custoAdicional()`, `economiaMensal()` e `toString()`. |
 | **`final`** | `custoInstalacao()` e `getEficiencia()` são `final` (Template Method: a fórmula não pode ser alterada); `SistemaHibrido` e `SistemaOffGrid` são classes `final`. |
 | **Composição ("tem um")** | `Proposta` tem um `Cliente` e tem uma `Simulacao`. É um **objeto imutável**: atributos `private final`, sem setters, e o construtor valida as regras (não aceita nulos nem simulação de outro cliente). |
-| **Sobrecarga** | `Cliente` tem dois construtores: um vazio e um com todos os dados. |
+| **Sobrecarga** | `CalculadoraSolar` tem dois métodos `calcular()`: um recebe a `Simulacao` completa e o outro só tipo, consumo e tarifa. `Cliente` tem dois construtores. |
 | **Enum** | `TipoSistema` liga o valor salvo no banco (`ON_GRID`...) ao objeto `SistemaSolar` correspondente. |
 | **Camadas** | `model` (entidades), `repository` (interfaces de acesso a dados), `service` (regra de negócio), `controller` (rotas). |
 

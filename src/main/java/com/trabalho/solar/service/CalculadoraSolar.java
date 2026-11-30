@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 
 import com.trabalho.solar.model.Simulacao;
 import com.trabalho.solar.model.sistema.SistemaSolar;
+import com.trabalho.solar.model.sistema.TipoSistema;
 
 /**
  * Regra de negocio: dimensiona o sistema fotovoltaico.
@@ -45,6 +46,19 @@ public class CalculadoraSolar {
         s.registrarResultado(paineis, arredondar(potenciaReal), arredondar(geracao),
                 arredondar(custo), arredondar(economia), arredondar(payback));
         return s;
+    }
+
+    /**
+     * SOBRECARGA: mesmo nome "calcular", parametros diferentes.
+     * Versao rapida: so com tipo, consumo e tarifa; usa os valores padrao
+     * de irradiacao (5 h) e painel (550 W) e reaproveita o metodo principal.
+     */
+    public Simulacao calcular(TipoSistema tipo, double consumoMensal, double tarifa) {
+        Simulacao s = new Simulacao();
+        s.setTipoSistema(tipo);
+        s.setConsumoMensal(consumoMensal);
+        s.setTarifa(tarifa);
+        return calcular(s);
     }
 
     private void validar(Simulacao s) {
