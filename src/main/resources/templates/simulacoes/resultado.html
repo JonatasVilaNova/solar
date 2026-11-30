@@ -14,7 +14,10 @@
                     <span th:if="${s.criadaEm}" th:text="' · ' + ${#temporals.format(s.criadaEm, 'dd/MM/yyyy HH:mm')}"></span>
                 </p>
             </div>
-            <a class="botao secundario" th:href="@{/simulacoes/nova(clienteId=${s.clienteId})}">Nova simulação</a>
+            <div class="acoes">
+                <a class="botao" th:href="@{/simulacoes/{id}/proposta(id=${s.id})}">📄 Gerar proposta</a>
+                <a class="botao secundario" th:href="@{/simulacoes/nova(clienteId=${s.clienteId})}">Nova simulação</a>
+            </div>
         </div>
 
         <div th:replace="~{fragments :: alertas}"></div>

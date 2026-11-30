@@ -17,6 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.trabalho.solar.model.Cliente;
+import com.trabalho.solar.model.Proposta;
 import com.trabalho.solar.model.Simulacao;
 import com.trabalho.solar.model.sistema.TipoSistema;
 import com.trabalho.solar.repository.ClienteRepository;
@@ -79,6 +80,16 @@ public class SimulacaoController {
         model.addAttribute("sistema", s.getTipoSistema().getSistema());
         model.addAttribute("cliente", clientes.findById(s.getClienteId()).orElse(null));
         return "simulacoes/resultado";
+    }
+
+    @GetMapping("/{id}/proposta")
+    public String proposta(@PathVariable Long id, Model model) {
+        Simulacao s = simulacoes.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Simulação não encontrada"));
+        Cliente c = clientes.findById(s.getClienteId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
+        model.addAttribute("proposta", new Proposta(c, s));
+        return "simulacoes/proposta";
     }
 
     @PostMapping("/{id}/excluir")

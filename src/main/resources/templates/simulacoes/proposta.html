@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments :: head('Proposta')}"></head>
+<body>
+    <header th:replace="~{fragments :: nav}"></header>
+
+    <main class="conteudo" th:with="p=${proposta}, s=${proposta.simulacao}, c=${proposta.cliente}">
+
+        <div class="acoes nao-imprimir barra-proposta">
+            <a class="botao secundario" th:href="@{/simulacoes/{id}(id=${s.id})}">← Voltar ao resultado</a>
+            <button class="botao" type="button" onclick="window.print()">🖨 Imprimir / Salvar PDF</button>
+        </div>
+
+        <article class="proposta">
+            <header class="proposta-topo">
+                <div>
+                    <div class="proposta-marca">☀ Solar Energia</div>
+                    <div class="mudo">Proposta comercial de sistema fotovoltaico</div>
+                </div>
+                <div class="proposta-numero">
+                    <strong th:text="${p.numero}">PROP-2026-00001</strong>
+                    <div>Emissão: <span th:text="${#temporals.format(p.dataEmissao, 'dd/MM/yyyy')}"></span></div>
+                    <div>Válida até: <span th:text="${#temporals.format(p.validade, 'dd/MM/yyyy')}"></span></div>
+                </div>
+            </header>
+
+            <section>
+                <h2>Cliente</h2>
+                <table class="detalhes">
+                    <tr><td>Nome</td><td th:text="${c.nome}"></td></tr>
+                    <tr><td>CPF</td><td th:text="${c.cpfFormatado}"></td></tr>
+                    <tr th:if="${c.cidade}"><td>Cidade</td><td th:text="${c.cidade}"></td></tr>
+                    <tr th:if="${c.email}"><td>E-mail</td><td th:text="${c.email}"></td></tr>
+                    <tr th:if="${c.telefone}"><td>Telefone</td><td th:text="${c.telefone}"></td></tr>
+                </table>
+            </section>
+
+            <section>
+                <h2>Sistema proposto: <span th:text="${p.sistema.nome}">On-grid</span></h2>
+                <p class="mudo" th:text="${p.sistema.descricao}"></p>
+                <table class="detalhes">
+                    <tr><td>Painéis solares</td><td th:text="${s.qtdPaineis} + ' módulos de ' + ${s.potenciaPainel} + ' W'"></td></tr>
+                    <tr><td>Potência instalada</td><td th:text="${#numbers.formatDecimal(s.potenciaKwp, 1, 'POINT', 2, 'COMMA')} + ' kWp'"></td></tr>
+                    <tr><td>Geração estimada</td><td th:text="${#numbers.formatDecimal(s.geracaoMensal, 1, 'POINT', 0, 'COMMA')} + ' kWh/mês'"></td></tr>
+                    <tr><td>Consumo atual</td><td th:text="${#numbers.formatDecimal(s.consumoMensal, 1, 'POINT', 0, 'COMMA')} + ' kWh/mês'"></td></tr>
+                    <tr><td>Área necessária no telhado</td><td th:text="${#numbers.formatDecimal(s.areaNecessaria, 1, 'POINT', 1, 'COMMA')} + ' m²'"></td></tr>
+                </table>
+            </section>
+
+            <section>
+                <h2>Retorno do investimento</h2>
+                <div class="cards resultado">
+                    <div class="card destaque">
+                        <span class="mudo">Economia mensal</span>
+                        <span class="numero" th:text="'R$ ' + ${#numbers.formatDecimal(s.economiaMensal, 1, 'POINT', 2, 'COMMA')}"></span>
+                        <span th:text="${#numbers.formatDecimal(p.percentualEconomia, 1, 'POINT', 0, 'COMMA')} + '% da conta de luz'"></span>
+                    </div>
+                    <div class="card destaque">
+                        <span class="mudo">Payback</span>
+                        <span class="numero" th:text="${#numbers.formatDecimal(s.paybackAnos, 1, 'POINT', 1, 'COMMA')} + ' anos'"></span>
+                        <span>tempo de retorno</span>
+                    </div>
+                    <div class="card destaque">
+                        <span class="mudo">Saldo em 25 anos</span>
+                        <span class="numero" th:text="'R$ ' + ${#numbers.formatDecimal(s.retorno25Anos, 1, 'POINT', 0, 'COMMA')}"></span>
+                        <span>economia − investimento</span>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Investimento e condições de pagamento</h2>
+                <table class="detalhes">
+                    <tr><td>Valor total</td><td><strong th:text="'R$ ' + ${#numbers.formatDecimal(p.valorTotal, 1, 'POINT', 2, 'COMMA')}"></strong></td></tr>
+                    <tr><td th:text="'À vista (' + ${p.descontoAVistaPercentual} + '% de desconto)'"></td>
+                        <td th:text="'R$ ' + ${#numbers.formatDecimal(p.valorAVista, 1, 'POINT', 2, 'COMMA')}"></td></tr>
+                    <tr><td th:text="'Parcelado: entrada de ' + ${p.entradaPercentual} + '%'"></td>
+                        <td th:text="'R$ ' + ${#numbers.formatDecimal(p.valorEntrada, 1, 'POINT', 2, 'COMMA')} + ' + ' + ${p.parcelas} + 'x de R$ ' + ${#numbers.formatDecimal(p.valorParcela, 1, 'POINT', 2, 'COMMA')}"></td></tr>
+                </table>
+                <p class="mudo pequeno-texto">
+                    Inclui módulos, inversor, estrutura de fixação, projeto, homologação junto à concessionária e instalação.
+                    Garantia de 25 anos de performance dos módulos.
+                    Valores estimados; sujeitos a confirmação após visita técnica.
+                    Proposta válida por <span th:text="${p.validadeDias}"></span> dias.
+                </p>
+            </section>
+
+            <section class="assinaturas">
+                <div><span class="linha"></span>Solar Energia</div>
+                <div><span class="linha"></span><span th:text="${c.nome}">Cliente</span></div>
+            </section>
+        </article>
+    </main>
+</body>
+</html>

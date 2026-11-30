@@ -132,3 +132,23 @@ table.detalhes td:first-child { color: var(--mudo); width: 45%; }
 .alerta.erro { background: #fbe7e5; color: var(--perigo); }
 
 .rodape { text-align: center; padding: 20px; color: var(--mudo); font-size: .85rem; }
+
+/* Proposta */
+.barra-proposta { justify-content: space-between; margin: 0 auto 16px; max-width: 860px; }
+.proposta { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); padding: 32px; max-width: 860px; margin: 0 auto; }
+.proposta h2 { font-size: 1.1rem; border-bottom: 2px solid var(--primaria); padding-bottom: 4px; margin: 24px 0 10px; }
+.proposta-topo { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--borda); padding-bottom: 16px; }
+.proposta-marca { font-size: 1.5rem; font-weight: 700; color: var(--primaria-escura); }
+.proposta-numero { text-align: right; font-size: .9rem; }
+.proposta-numero strong { font-size: 1.1rem; }
+.assinaturas { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 56px; text-align: center; font-size: .9rem; }
+.assinaturas .linha { display: block; border-top: 1px solid var(--texto); margin-bottom: 6px; }
+
+@media print {
+    body { background: #fff; }
+    .topo, .nao-imprimir, .rodape { display: none !important; }
+    .conteudo { padding: 0; max-width: none; }
+    .proposta { border: 0; padding: 0; max-width: none; }
+    .card.destaque { background: #fff; }
+    .proposta section { break-inside: avoid; }
+}

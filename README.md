@@ -19,6 +19,7 @@ Trabalho da disciplina de **Programação Orientada a Objetos**.
 
 - **Clientes**: cadastrar, listar, ver detalhes, editar e excluir.
 - **Simulações**: escolher o cliente, o tipo de sistema, o consumo (kWh), a tarifa, a irradiação e o painel; calcular; salvar o resultado e consultar o histórico.
+- **Proposta comercial**: gerada a partir de uma simulação, com número, validade, condições de pagamento e campo de assinatura; pode ser impressa ou salva em PDF pelo navegador.
 
 ## Conceitos de POO aplicados
 
@@ -31,6 +32,7 @@ Trabalho da disciplina de **Programação Orientada a Objetos**.
 | **Polimorfismo** | `CalculadoraSolar` usa uma variável do tipo `SistemaSolar` e chama `custoInstalacao()`/`economiaMensal()` sem nenhum `if` por tipo; cada subclasse responde do seu jeito. |
 | **Sobrescrita** | `@Override` em `getNome()`, `getPerdas()`, `custoAdicional()`, `economiaMensal()` e `toString()`. |
 | **`final`** | `custoInstalacao()` e `getEficiencia()` são `final` (Template Method: a fórmula não pode ser alterada); `SistemaHibrido` e `SistemaOffGrid` são classes `final`. |
+| **Composição ("tem um")** | `Proposta` tem um `Cliente` e tem uma `Simulacao`. É um **objeto imutável**: atributos `private final`, sem setters, e o construtor valida as regras (não aceita nulos nem simulação de outro cliente). |
 | **Sobrecarga** | `Cliente` tem dois construtores: um vazio e um com todos os dados. |
 | **Enum** | `TipoSistema` liga o valor salvo no banco (`ON_GRID`...) ao objeto `SistemaSolar` correspondente. |
 | **Camadas** | `model` (entidades), `repository` (interfaces de acesso a dados), `service` (regra de negócio), `controller` (rotas). |
@@ -61,7 +63,7 @@ payback (anos)        = custo / (economia mensal × 12)
 src/main/java/com/trabalho/solar
 ├── SolarApplication.java
 ├── controller/   MenuController, ClienteController, SimulacaoController
-├── model/        Cliente, Simulacao
+├── model/        Cliente, Simulacao, Proposta
 │   └── sistema/  SistemaSolar (abstrata), SistemaOnGrid, SistemaHibrido, SistemaOffGrid, TipoSistema
 ├── repository/   ClienteRepository, SimulacaoRepository
 └── service/      CalculadoraSolar
