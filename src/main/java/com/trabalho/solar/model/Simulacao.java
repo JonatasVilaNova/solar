@@ -9,27 +9,35 @@ import com.trabalho.solar.model.sistema.TipoSistema;
 
 /**
  * Uma simulacao de sistema solar feita para um cliente.
- * Os campos de entrada vem do formulario; os de resultado sao
- * preenchidos pela CalculadoraSolar.
+ *
+ * Encapsulamento:
+ *  - Os dados de ENTRADA (consumo, tarifa...) tem setters, porque vem do formulario.
+ *  - Os dados de RESULTADO NAO tem setters: so podem ser gravados de uma vez,
+ *    pelo metodo registrarResultado(), chamado pela CalculadoraSolar.
+ *    Assim ninguem consegue alterar, por exemplo, so o custo e deixar o objeto inconsistente.
+ *  - O id tambem nao tem setter: quem define o id e o banco de dados.
  */
 @Table("simulacao")
 public class Simulacao {
 
     /** Area aproximada ocupada por um painel, em m². */
-    public static final double AREA_POR_PAINEL_M2 = 2.6;
+    private static final double AREA_POR_PAINEL_M2 = 2.6;
+
+    /** Vida util media de um painel solar, em anos. */
+    private static final int VIDA_UTIL_ANOS = 25;
 
     @Id
     private Long id;
     private Long clienteId;
 
-    // Entradas
+    // Entradas (com valores padrao)
     private TipoSistema tipoSistema = TipoSistema.ON_GRID;
     private double consumoMensal;      // kWh/mes
     private double tarifa = 0.95;      // R$/kWh
     private double irradiacao = 5.0;   // horas de sol pleno por dia (HSP)
     private int potenciaPainel = 550;  // W por painel
 
-    // Resultados
+    // Resultados (somente leitura para quem esta fora da classe)
     private int qtdPaineis;
     private double potenciaKwp;
     private double geracaoMensal;
@@ -41,6 +49,19 @@ public class Simulacao {
     public Simulacao() {
     }
 
+    /** Grava todos os resultados do calculo de uma so vez. */
+    public void registrarResultado(int qtdPaineis, double potenciaKwp, double geracaoMensal,
+            double custoEstimado, double economiaMensal, double paybackAnos) {
+        this.qtdPaineis = qtdPaineis;
+        this.potenciaKwp = potenciaKwp;
+        this.geracaoMensal = geracaoMensal;
+        this.custoEstimado = custoEstimado;
+        this.economiaMensal = economiaMensal;
+        this.paybackAnos = paybackAnos;
+        this.criadaEm = LocalDateTime.now();
+    }
+
+    // Valores derivados: calculados na hora a partir dos atributos (nao sao gravados no banco).
     public double getAreaNecessaria() {
         return qtdPaineis * AREA_POR_PAINEL_M2;
     }
@@ -49,17 +70,13 @@ public class Simulacao {
         return economiaMensal * 12;
     }
 
-    /** Economia acumulada em 25 anos (vida util dos paineis) menos o investimento. */
+    /** Economia acumulada durante a vida util dos paineis menos o investimento. */
     public double getRetorno25Anos() {
-        return getEconomiaAnual() * 25 - custoEstimado;
+        return getEconomiaAnual() * VIDA_UTIL_ANOS - custoEstimado;
     }
 
     public Long getId() {
         return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public Long getClienteId() {
@@ -114,55 +131,33 @@ public class Simulacao {
         return qtdPaineis;
     }
 
-    public void setQtdPaineis(int qtdPaineis) {
-        this.qtdPaineis = qtdPaineis;
-    }
-
     public double getPotenciaKwp() {
         return potenciaKwp;
-    }
-
-    public void setPotenciaKwp(double potenciaKwp) {
-        this.potenciaKwp = potenciaKwp;
     }
 
     public double getGeracaoMensal() {
         return geracaoMensal;
     }
 
-    public void setGeracaoMensal(double geracaoMensal) {
-        this.geracaoMensal = geracaoMensal;
-    }
-
     public double getCustoEstimado() {
         return custoEstimado;
-    }
-
-    public void setCustoEstimado(double custoEstimado) {
-        this.custoEstimado = custoEstimado;
     }
 
     public double getEconomiaMensal() {
         return economiaMensal;
     }
 
-    public void setEconomiaMensal(double economiaMensal) {
-        this.economiaMensal = economiaMensal;
-    }
-
     public double getPaybackAnos() {
         return paybackAnos;
-    }
-
-    public void setPaybackAnos(double paybackAnos) {
-        this.paybackAnos = paybackAnos;
     }
 
     public LocalDateTime getCriadaEm() {
         return criadaEm;
     }
 
-    public void setCriadaEm(LocalDateTime criadaEm) {
-        this.criadaEm = criadaEm;
+    @Override
+    public String toString() {
+        return "Simulacao{id=" + id + ", tipo=" + tipoSistema + ", consumo=" + consumoMensal
+                + " kWh, paineis=" + qtdPaineis + ", custo=R$ " + custoEstimado + "}";
     }
 }

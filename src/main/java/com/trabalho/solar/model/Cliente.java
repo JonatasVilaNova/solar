@@ -4,8 +4,11 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Table;
 
 /**
- * Entidade Cliente: mapeada para a tabela "cliente".
- * Atributos privados + getters/setters (encapsulamento).
+ * Entidade Cliente: cada objeto representa uma linha da tabela "cliente".
+ *
+ * Encapsulamento: os atributos sao private e so podem ser lidos/alterados
+ * pelos getters e setters, que podem aplicar regras (ex.: setCpf guarda
+ * apenas os digitos).
  */
 @Table("cliente")
 public class Cliente {
@@ -18,12 +21,14 @@ public class Cliente {
     private String telefone;
     private String cidade;
 
+    /** Construtor vazio: usado pelo Spring para criar o objeto a partir do formulario e do banco. */
     public Cliente() {
     }
 
+    /** Sobrecarga de construtor: cria um cliente ja preenchido. */
     public Cliente(String nome, String cpf, String email, String telefone, String cidade) {
-        this.nome = nome;
-        setCpf(cpf);
+        this.nome = limparNome(nome);
+        this.cpf = somenteDigitos(cpf);
         this.email = email;
         this.telefone = telefone;
         this.cidade = cidade;
@@ -37,10 +42,20 @@ public class Cliente {
         return cpf.substring(0, 3) + "." + cpf.substring(3, 6) + "." + cpf.substring(6, 9) + "-" + cpf.substring(9);
     }
 
+    // Metodos auxiliares privados: detalhe interno da classe, ninguem de fora precisa conhecer.
+    private static String somenteDigitos(String valor) {
+        return valor == null ? null : valor.replaceAll("\\D", "");
+    }
+
+    private static String limparNome(String valor) {
+        return valor == null ? null : valor.trim();
+    }
+
     public Long getId() {
         return id;
     }
 
+    /** Necessario para editar: o formulario envia o id do cliente que esta sendo alterado. */
     public void setId(Long id) {
         this.id = id;
     }
@@ -50,16 +65,16 @@ public class Cliente {
     }
 
     public void setNome(String nome) {
-        this.nome = nome == null ? null : nome.trim();
+        this.nome = limparNome(nome);
     }
 
     public String getCpf() {
         return cpf;
     }
 
-    /** Guarda apenas os digitos do CPF (a coluna tem 11 caracteres). */
+    /** Guarda apenas os digitos do CPF (a coluna do banco tem 11 caracteres). */
     public void setCpf(String cpf) {
-        this.cpf = cpf == null ? null : cpf.replaceAll("\\D", "");
+        this.cpf = somenteDigitos(cpf);
     }
 
     public String getEmail() {
@@ -84,5 +99,10 @@ public class Cliente {
 
     public void setCidade(String cidade) {
         this.cidade = cidade;
+    }
+
+    @Override
+    public String toString() {
+        return "Cliente{id=" + id + ", nome='" + nome + "', cpf='" + getCpfFormatado() + "'}";
     }
 }

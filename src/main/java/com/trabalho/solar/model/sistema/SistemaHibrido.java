@@ -1,10 +1,15 @@
 package com.trabalho.solar.model.sistema;
 
 /**
- * Sistema hibrido: conectado a rede e com baterias de backup.
- * Herda o calculo de economia do On-grid e sobrescreve custo e perdas.
+ * Sistema hibrido: conectado a rede (como o On-grid) e com baterias de backup.
+ *
+ * Heranca em dois niveis: SistemaSolar -> SistemaOnGrid -> SistemaHibrido.
+ * Reaproveita economiaMensal() do On-grid (nao reescreve) e sobrescreve
+ * apenas o que muda: nome, descricao, perdas e custo adicional.
+ *
+ * final: nenhuma classe pode herdar de SistemaHibrido.
  */
-public class SistemaHibrido extends SistemaOnGrid {
+public final class SistemaHibrido extends SistemaOnGrid {
 
     /** Banco de baterias de backup (~5 kWh). */
     private static final double CUSTO_BATERIAS = 15000.0;

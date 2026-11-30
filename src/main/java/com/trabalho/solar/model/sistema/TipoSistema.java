@@ -1,32 +1,34 @@
 package com.trabalho.solar.model.sistema;
 
-import java.util.function.Supplier;
-
 /**
- * Enum que liga o valor salvo no banco a classe concreta de SistemaSolar.
- * Funciona como uma pequena "fabrica" de objetos.
+ * Enum com os tipos de sistema disponiveis.
+ *
+ * O banco guarda so o nome da constante (ex.: "ON_GRID"); cada constante
+ * guarda o objeto SistemaSolar correspondente. Como os sistemas nao tem
+ * estado (so regras), uma unica instancia por tipo e suficiente.
  */
 public enum TipoSistema {
 
-    ON_GRID(SistemaOnGrid::new),
-    HIBRIDO(SistemaHibrido::new),
-    OFF_GRID(SistemaOffGrid::new);
+    ON_GRID(new SistemaOnGrid()),
+    HIBRIDO(new SistemaHibrido()),
+    OFF_GRID(new SistemaOffGrid());
 
-    private final Supplier<SistemaSolar> fabrica;
+    private final SistemaSolar sistema;
 
-    TipoSistema(Supplier<SistemaSolar> fabrica) {
-        this.fabrica = fabrica;
+    TipoSistema(SistemaSolar sistema) {
+        this.sistema = sistema;
     }
 
-    public SistemaSolar criar() {
-        return fabrica.get();
+    /** Retorna o objeto do sistema. O tipo declarado e a classe abstrata (polimorfismo). */
+    public SistemaSolar getSistema() {
+        return sistema;
     }
 
     public String getNome() {
-        return criar().getNome();
+        return sistema.getNome();
     }
 
     public String getDescricao() {
-        return criar().getDescricao();
+        return sistema.getDescricao();
     }
 }

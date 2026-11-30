@@ -3,8 +3,10 @@ package com.trabalho.solar.model.sistema;
 /**
  * Sistema isolado da rede: toda a energia vem dos paineis e baterias.
  * Elimina a conta de luz, mas exige um banco de baterias grande.
+ *
+ * final: nenhuma classe pode herdar de SistemaOffGrid.
  */
-public class SistemaOffGrid extends SistemaSolar {
+public final class SistemaOffGrid extends SistemaSolar {
 
     /** Baterias dimensionadas proporcionalmente a potencia instalada. */
     private static final double CUSTO_BATERIA_POR_KWP = 4500.0;

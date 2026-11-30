@@ -6,7 +6,7 @@ import com.trabalho.solar.model.Simulacao;
 import com.trabalho.solar.model.sistema.SistemaSolar;
 
 /**
- * Faz o dimensionamento do sistema fotovoltaico.
+ * Regra de negocio: dimensiona o sistema fotovoltaico.
  *
  * Formulas:
  *   potencia necessaria (kWp) = (consumo mensal / 30) / (HSP x eficiencia)
@@ -14,17 +14,21 @@ import com.trabalho.solar.model.sistema.SistemaSolar;
  *   geracao mensal (kWh)      = potencia real x HSP x 30 x eficiencia
  *   payback (anos)            = custo / (economia mensal x 12)
  *
- * Custo, perdas e economia variam conforme o tipo de sistema (polimorfismo).
+ * Polimorfismo: a variavel "sistema" e do tipo abstrato SistemaSolar.
+ * Em tempo de execucao ela aponta para um SistemaOnGrid, SistemaHibrido ou
+ * SistemaOffGrid, e cada um calcula perdas, custo e economia do seu jeito.
+ * Esta classe nao tem nenhum if/switch por tipo de sistema.
  */
 @Service
 public class CalculadoraSolar {
 
     private static final int DIAS_MES = 30;
+    private static final int MESES_ANO = 12;
 
     public Simulacao calcular(Simulacao s) {
         validar(s);
 
-        SistemaSolar sistema = s.getTipoSistema().criar();
+        SistemaSolar sistema = s.getTipoSistema().getSistema();
         double eficiencia = sistema.getEficiencia();
 
         double consumoDiario = s.getConsumoMensal() / DIAS_MES;
@@ -36,14 +40,10 @@ public class CalculadoraSolar {
 
         double custo = sistema.custoInstalacao(potenciaReal);
         double economia = sistema.economiaMensal(geracao, s.getConsumoMensal(), s.getTarifa());
-        double payback = economia > 0 ? custo / (economia * 12) : 0;
+        double payback = economia > 0 ? custo / (economia * MESES_ANO) : 0;
 
-        s.setQtdPaineis(paineis);
-        s.setPotenciaKwp(arredondar(potenciaReal));
-        s.setGeracaoMensal(arredondar(geracao));
-        s.setCustoEstimado(arredondar(custo));
-        s.setEconomiaMensal(arredondar(economia));
-        s.setPaybackAnos(arredondar(payback));
+        s.registrarResultado(paineis, arredondar(potenciaReal), arredondar(geracao),
+                arredondar(custo), arredondar(economia), arredondar(payback));
         return s;
     }
 

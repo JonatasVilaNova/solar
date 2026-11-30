@@ -3,10 +3,12 @@ package com.trabalho.solar.model.sistema;
 /**
  * Sistema conectado a rede: o excedente vira credito na concessionaria.
  * Continua pagando a taxa minima de disponibilidade (50 kWh, padrao bifasico).
+ *
+ * Nao e final porque o SistemaHibrido herda dele.
  */
 public class SistemaOnGrid extends SistemaSolar {
 
-    protected static final double TAXA_DISPONIBILIDADE_KWH = 50.0;
+    private static final double TAXA_DISPONIBILIDADE_KWH = 50.0;
 
     @Override
     public String getNome() {

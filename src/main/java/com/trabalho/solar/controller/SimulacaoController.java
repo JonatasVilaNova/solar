@@ -1,6 +1,5 @@
 package com.trabalho.solar.controller;
 
-import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -67,8 +66,6 @@ public class SimulacaoController {
             model.addAttribute("erro", e.getMessage());
             return formulario(simulacao, model);
         }
-        simulacao.setId(null);
-        simulacao.setCriadaEm(LocalDateTime.now());
         Simulacao salva = simulacoes.save(simulacao);
         redirect.addFlashAttribute("mensagem", "Simulação calculada e salva.");
         return "redirect:/simulacoes/" + salva.getId();
@@ -79,7 +76,7 @@ public class SimulacaoController {
         Simulacao s = simulacoes.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Simulação não encontrada"));
         model.addAttribute("simulacao", s);
-        model.addAttribute("sistema", s.getTipoSistema().criar());
+        model.addAttribute("sistema", s.getTipoSistema().getSistema());
         model.addAttribute("cliente", clientes.findById(s.getClienteId()).orElse(null));
         return "simulacoes/resultado";
     }
