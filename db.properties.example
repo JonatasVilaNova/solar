@@ -1,0 +1,4 @@
+# Copie este arquivo para db.properties e preencha com os dados do seu PostgreSQL/Supabase
+DB_URL=jdbc:postgresql://HOST:5432/postgres?sslmode=require
+DB_USER=postgres
+DB_PASSWORD=sua_senha

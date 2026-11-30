@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' | Solar'">Solar</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/menu.js}" defer></script>
+</head>
+
+<body>
+    <header th:fragment="nav" class="topo">
+        <a class="marca" th:href="@{/}">☀ Solar</a>
+        <nav>
+            <a th:href="@{/}">Início</a>
+            <a th:href="@{/clientes}">Clientes</a>
+            <a th:href="@{/simulacoes}">Simulações</a>
+            <a class="botao" th:href="@{/simulacoes/nova}">Nova simulação</a>
+        </nav>
+    </header>
+
+    <div th:fragment="alertas">
+        <p class="alerta sucesso" th:if="${mensagem}" th:text="${mensagem}"></p>
+        <p class="alerta erro" th:if="${erro}" th:text="${erro}"></p>
+    </div>
+
+    <footer th:fragment="rodape" class="rodape">
+        Trabalho de POO · Spring Boot + Thymeleaf + PostgreSQL
+    </footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments :: head('Nova simulação')}"></head>
+<body>
+    <header th:replace="~{fragments :: nav}"></header>
+
+    <main class="conteudo estreito">
+        <h1>Nova simulação</h1>
+
+        <div th:replace="~{fragments :: alertas}"></div>
+
+        <p class="alerta erro" th:if="${#lists.isEmpty(clientes)}">
+            Cadastre um cliente antes de simular. <a th:href="@{/clientes/novo}">Cadastrar agora</a>
+        </p>
+
+        <form class="formulario" th:action="@{/simulacoes/calcular}" th:object="${simulacao}" method="post">
+            <label>Cliente *
+                <select th:field="*{clienteId}" required>
+                    <option value="">Selecione...</option>
+                    <option th:each="c : ${clientes}" th:value="${c.id}" th:text="${c.nome}">Cliente</option>
+                </select>
+            </label>
+
+            <fieldset class="tipos-sistema">
+                <legend>Tipo de sistema *</legend>
+                <label class="opcao" th:each="t : ${tipos}">
+                    <input type="radio" th:field="*{tipoSistema}" th:value="${t}">
+                    <span>
+                        <strong th:text="${t.nome}">On-grid</strong>
+                        <small th:text="${t.descricao}">descrição</small>
+                    </span>
+                </label>
+            </fieldset>
+
+            <div class="duas-colunas">
+                <label>Consumo mensal (kWh) *
+                    <input type="number" th:field="*{consumoMensal}" min="1" step="1" required>
+                    <small>Veja na sua conta de luz (média dos últimos meses).</small>
+                </label>
+                <label>Tarifa (R$/kWh) *
+                    <input type="number" th:field="*{tarifa}" min="0.01" step="0.01" required>
+                    <small>Média no Brasil: R$ 0,80 a R$ 1,10.</small>
+                </label>
+            </div>
+
+            <div class="duas-colunas">
+                <label>Irradiação (horas de sol pleno/dia) *
+                    <input type="number" th:field="*{irradiacao}" min="1" max="8" step="0.1" required>
+                    <small>Brasil: entre 4,5 e 6,0.</small>
+                </label>
+                <label>Potência do painel (W) *
+                    <select th:field="*{potenciaPainel}">
+                        <option value="450">450 W</option>
+                        <option value="550">550 W</option>
+                        <option value="600">600 W</option>
+                        <option value="700">700 W</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="acoes">
+                <button class="botao" type="submit">Calcular</button>
+                <a class="botao secundario" th:href="@{/simulacoes}">Cancelar</a>
+            </div>
+        </form>
+    </main>
+
+    <footer th:replace="~{fragments :: rodape}"></footer>
+</body>
+</html>

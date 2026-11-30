@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: solar
+  # Credenciais locais ficam em db.properties (fora do Git).
+  # No Render, defina as variaveis de ambiente DB_URL, DB_USER e DB_PASSWORD.
+  config:
+    import: optional:file:./db.properties
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+server:
+  port: ${PORT:8080}
+  servlet:
+    session:
+      tracking-modes: cookie

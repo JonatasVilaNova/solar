@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments :: head('Resultado')}"></head>
+<body>
+    <header th:replace="~{fragments :: nav}"></header>
+
+    <main class="conteudo" th:with="s=${simulacao}">
+        <div class="titulo-linha">
+            <div>
+                <h1>Resultado da simulação</h1>
+                <p class="mudo">
+                    <span th:if="${cliente}">Cliente: <a th:href="@{/clientes/{id}(id=${cliente.id})}" th:text="${cliente.nome}"></a> · </span>
+                    Sistema <strong th:text="${sistema.nome}"></strong>
+                    <span th:if="${s.criadaEm}" th:text="' · ' + ${#temporals.format(s.criadaEm, 'dd/MM/yyyy HH:mm')}"></span>
+                </p>
+            </div>
+            <a class="botao secundario" th:href="@{/simulacoes/nova(clienteId=${s.clienteId})}">Nova simulação</a>
+        </div>
+
+        <div th:replace="~{fragments :: alertas}"></div>
+
+        <section class="cards resultado">
+            <div class="card">
+                <span class="mudo">Painéis</span>
+                <span class="numero" th:text="${s.qtdPaineis}">0</span>
+                <span th:text="'de ' + ${s.potenciaPainel} + ' W'"></span>
+            </div>
+            <div class="card">
+                <span class="mudo">Potência instalada</span>
+                <span class="numero" th:text="${#numbers.formatDecimal(s.potenciaKwp, 1, 'POINT', 2, 'COMMA')}">0</span>
+                <span>kWp</span>
+            </div>
+            <div class="card">
+                <span class="mudo">Geração estimada</span>
+                <span class="numero" th:text="${#numbers.formatDecimal(s.geracaoMensal, 1, 'POINT', 0, 'COMMA')}">0</span>
+                <span>kWh/mês</span>
+            </div>
+            <div class="card destaque">
+                <span class="mudo">Investimento</span>
+                <span class="numero" th:text="'R$ ' + ${#numbers.formatDecimal(s.custoEstimado, 1, 'POINT', 0, 'COMMA')}">0</span>
+                <span>estimado</span>
+            </div>
+            <div class="card destaque">
+                <span class="mudo">Economia</span>
+                <span class="numero" th:text="'R$ ' + ${#numbers.formatDecimal(s.economiaMensal, 1, 'POINT', 2, 'COMMA')}">0</span>
+                <span>por mês</span>
+            </div>
+            <div class="card destaque">
+                <span class="mudo">Retorno (payback)</span>
+                <span class="numero" th:text="${#numbers.formatDecimal(s.paybackAnos, 1, 'POINT', 1, 'COMMA')}">0</span>
+                <span>anos</span>
+            </div>
+        </section>
+
+        <section class="painel">
+            <h2>Detalhes</h2>
+            <table class="detalhes">
+                <tr><td>Consumo informado</td><td th:text="${#numbers.formatDecimal(s.consumoMensal, 1, 'POINT', 0, 'COMMA')} + ' kWh/mês'"></td></tr>
+                <tr><td>Tarifa</td><td th:text="'R$ ' + ${#numbers.formatDecimal(s.tarifa, 1, 'POINT', 2, 'COMMA')} + ' / kWh'"></td></tr>
+                <tr><td>Irradiação</td><td th:text="${#numbers.formatDecimal(s.irradiacao, 1, 'POINT', 1, 'COMMA')} + ' h/dia'"></td></tr>
+                <tr><td>Perdas consideradas</td><td th:text="${#numbers.formatDecimal(sistema.perdas * 100, 1, 'POINT', 0, 'COMMA')} + '%'"></td></tr>
+                <tr><td>Área necessária</td><td th:text="${#numbers.formatDecimal(s.areaNecessaria, 1, 'POINT', 1, 'COMMA')} + ' m²'"></td></tr>
+                <tr><td>Economia anual</td><td th:text="'R$ ' + ${#numbers.formatDecimal(s.economiaAnual, 1, 'POINT', 2, 'COMMA')}"></td></tr>
+                <tr><td>Saldo em 25 anos</td><td th:text="'R$ ' + ${#numbers.formatDecimal(s.retorno25Anos, 1, 'POINT', 2, 'COMMA')}"></td></tr>
+            </table>
+            <p class="mudo pequeno-texto">Valores estimados para fins didáticos. Um orçamento real depende de visita técnica.</p>
+        </section>
+
+        <form th:action="@{/simulacoes/{id}/excluir(id=${s.id})}" method="post"
+              onsubmit="return confirmar('Excluir esta simulação?')">
+            <button class="botao pequeno perigo" type="submit">Excluir simulação</button>
+        </form>
+    </main>
+
+    <footer th:replace="~{fragments :: rodape}"></footer>
+</body>
+</html>

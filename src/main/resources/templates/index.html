@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments :: head('Início')}"></head>
+<body>
+    <header th:replace="~{fragments :: nav}"></header>
+
+    <main class="conteudo">
+        <section class="hero">
+            <h1>Calculadora de Energia Solar</h1>
+            <p>Cadastre clientes e simule o sistema fotovoltaico ideal: quantidade de painéis,
+               custo, economia na conta de luz e tempo de retorno do investimento.</p>
+            <div class="acoes">
+                <a class="botao" th:href="@{/clientes/novo}">Cadastrar cliente</a>
+                <a class="botao secundario" th:href="@{/simulacoes/nova}">Fazer simulação</a>
+            </div>
+        </section>
+
+        <section class="cards">
+            <a class="card" th:href="@{/clientes}">
+                <span class="numero" th:text="${totalClientes}">0</span>
+                <span>clientes cadastrados</span>
+            </a>
+            <a class="card" th:href="@{/simulacoes}">
+                <span class="numero" th:text="${totalSimulacoes}">0</span>
+                <span>simulações realizadas</span>
+            </a>
+        </section>
+
+        <section class="painel">
+            <h2>Tipos de sistema</h2>
+            <ul class="tipos">
+                <li><strong>On-grid</strong>: conectado à rede, o excedente vira crédito. Menor custo.</li>
+                <li><strong>Híbrido</strong>: conectado à rede e com baterias de backup.</li>
+                <li><strong>Off-grid</strong>: isolado da rede, depende de banco de baterias.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer th:replace="~{fragments :: rodape}"></footer>
+</body>
+</html>
