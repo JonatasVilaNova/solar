@@ -24,13 +24,16 @@ Trabalho da disciplina de **Programação Orientada a Objetos**.
 
 | Conceito | Onde |
 |---|---|
-| **Encapsulamento** | `Cliente` e `Simulacao`: atributos privados com getters/setters. `setCpf` guarda só os dígitos do CPF. |
-| **Abstração** | `SistemaSolar` é uma classe abstrata: define o que todo sistema tem (perdas, custo, economia) sem implementar. |
-| **Herança** | `SistemaOnGrid` e `SistemaOffGrid` estendem `SistemaSolar`; `SistemaHibrido` estende `SistemaOnGrid`. |
-| **Polimorfismo** | `CalculadoraSolar` chama `custoInstalacao()` e `economiaMensal()` sem saber a subclasse; cada tipo calcula do seu jeito. |
-| **Sobrescrita** | `@Override` em `getPerdas()`, `custoAdicional()` e `economiaMensal()`. |
-| **Enum como fábrica** | `TipoSistema` cria o objeto `SistemaSolar` correto a partir do valor salvo no banco. |
-| **Camadas** | `model` (entidades), `repository` (acesso a dados), `service` (regra de negócio), `controller` (rotas). |
+| **Encapsulamento** | Todos os atributos são `private`. Em `Simulacao`, os resultados não têm setter: só são gravados juntos por `registrarResultado()`, e o `id` não tem setter (quem define é o banco). `setCpf()` guarda só os dígitos. |
+| **Modificadores de acesso** | `public` = interface da classe; `protected` = `custoAdicional()`, visível só para as subclasses; `private` = atributos, constantes e métodos auxiliares. |
+| **Abstração** | `SistemaSolar` é `abstract`: não pode ser instanciada e define o que todo sistema tem que saber fazer (perdas, custo adicional, economia). |
+| **Herança** | `SistemaOnGrid` e `SistemaOffGrid` estendem `SistemaSolar`; `SistemaHibrido` estende `SistemaOnGrid` (herança em 2 níveis) e reaproveita `economiaMensal()` sem reescrever. |
+| **Polimorfismo** | `CalculadoraSolar` usa uma variável do tipo `SistemaSolar` e chama `custoInstalacao()`/`economiaMensal()` sem nenhum `if` por tipo; cada subclasse responde do seu jeito. |
+| **Sobrescrita** | `@Override` em `getNome()`, `getPerdas()`, `custoAdicional()`, `economiaMensal()` e `toString()`. |
+| **`final`** | `custoInstalacao()` e `getEficiencia()` são `final` (Template Method: a fórmula não pode ser alterada); `SistemaHibrido` e `SistemaOffGrid` são classes `final`. |
+| **Sobrecarga** | `Cliente` tem dois construtores: um vazio e um com todos os dados. |
+| **Enum** | `TipoSistema` liga o valor salvo no banco (`ON_GRID`...) ao objeto `SistemaSolar` correspondente. |
+| **Camadas** | `model` (entidades), `repository` (interfaces de acesso a dados), `service` (regra de negócio), `controller` (rotas). |
 
 ## Fórmulas da simulação
 
