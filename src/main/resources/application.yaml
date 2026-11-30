@@ -9,6 +9,11 @@ spring:
     url: ${DB_URL}
     username: ${DB_USER}
     password: ${DB_PASSWORD}
+    # O pooler do Supabase (plano free) aceita no maximo 15 conexoes.
+    hikari:
+      maximum-pool-size: 3
+      minimum-idle: 1
+      idle-timeout: 60000
   sql:
     init:
       mode: always
