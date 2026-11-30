@@ -90,7 +90,7 @@ As tabelas `cliente` e `simulacao` são criadas automaticamente pelo `schema.sql
 ## Testes
 
 ```bash
-./mvnw test -Dtest=CalculadoraSolarTest
+./mvnw test
 ```
 
 ## Deploy no Render

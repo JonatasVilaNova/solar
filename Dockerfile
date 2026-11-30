@@ -4,7 +4,8 @@ WORKDIR /app
 COPY pom.xml .
 RUN mvn -q dependency:go-offline
 COPY src ./src
-RUN mvn -q -DskipTests package
+# Os testes rodam no build: se algum falhar, o deploy nao acontece
+RUN mvn -q package
 
 # Etapa 2: imagem leve so com o Java para rodar
 FROM eclipse-temurin:17-jre

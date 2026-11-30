@@ -42,6 +42,27 @@ public class Cliente {
         return cpf.substring(0, 3) + "." + cpf.substring(3, 6) + "." + cpf.substring(6, 9) + "-" + cpf.substring(9);
     }
 
+    /**
+     * Valida o CPF pelos digitos verificadores (algoritmo oficial da Receita).
+     * Regra que pertence ao proprio objeto: o Cliente sabe dizer se o seu CPF e valido.
+     */
+    public boolean isCpfValido() {
+        if (cpf == null || !cpf.matches("\\d{11}") || cpf.chars().distinct().count() == 1) {
+            return false;
+        }
+        return calcularDigito(9) == cpf.charAt(9) - '0'
+                && calcularDigito(10) == cpf.charAt(10) - '0';
+    }
+
+    private int calcularDigito(int quantidade) {
+        int soma = 0;
+        for (int i = 0; i < quantidade; i++) {
+            soma += (cpf.charAt(i) - '0') * (quantidade + 1 - i);
+        }
+        int resto = (soma * 10) % 11;
+        return resto == 10 ? 0 : resto;
+    }
+
     // Metodos auxiliares privados: detalhe interno da classe, ninguem de fora precisa conhecer.
     private static String somenteDigitos(String valor) {
         return valor == null ? null : valor.replaceAll("\\D", "");

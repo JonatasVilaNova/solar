@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -56,7 +57,12 @@ public class SimulacaoController {
     }
 
     @PostMapping("/calcular")
-    public String calcular(@ModelAttribute Simulacao simulacao, Model model, RedirectAttributes redirect) {
+    public String calcular(@ModelAttribute Simulacao simulacao, BindingResult binding, Model model,
+            RedirectAttributes redirect) {
+        if (binding.hasErrors()) {
+            model.addAttribute("erro", "Preencha todos os campos com valores numéricos válidos.");
+            return formulario(simulacao, model);
+        }
         if (simulacao.getClienteId() == null || !clientes.existsById(simulacao.getClienteId())) {
             model.addAttribute("erro", "Selecione um cliente.");
             return formulario(simulacao, model);
