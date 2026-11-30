@@ -34,7 +34,9 @@
 
             <div class="duas-colunas">
                 <label>Consumo mensal (kWh) *
-                    <input type="number" th:field="*{consumoMensal}" min="1" step="1" required>
+                    <input type="number" id="consumoMensal" name="consumoMensal" min="1" step="1" required
+                           placeholder="ex.: 350"
+                           th:value="${simulacao.consumoMensal > 0} ? ${simulacao.consumoMensal} : ''">
                     <small>Veja na sua conta de luz (média dos últimos meses).</small>
                 </label>
                 <label>Tarifa (R$/kWh) *

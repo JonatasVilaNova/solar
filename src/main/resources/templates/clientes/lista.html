@@ -34,13 +34,15 @@
                             <div th:text="${c.email}"></div>
                             <div class="mudo" th:text="${c.telefone}"></div>
                         </td>
-                        <td class="acoes-linha">
-                            <a class="botao pequeno" th:href="@{/simulacoes/nova(clienteId=${c.id})}">Simular</a>
-                            <a class="botao pequeno secundario" th:href="@{/clientes/{id}/editar(id=${c.id})}">Editar</a>
-                            <form th:action="@{/clientes/{id}/excluir(id=${c.id})}" method="post"
-                                  onsubmit="return confirmar('Excluir este cliente e suas simulações?')">
-                                <button class="botao pequeno perigo" type="submit">Excluir</button>
-                            </form>
+                        <td>
+                            <div class="acoes-linha">
+                                <a class="botao pequeno" th:href="@{/simulacoes/nova(clienteId=${c.id})}">Simular</a>
+                                <a class="botao pequeno secundario" th:href="@{/clientes/{id}/editar(id=${c.id})}">Editar</a>
+                                <form th:action="@{/clientes/{id}/excluir(id=${c.id})}" method="post"
+                                      onsubmit="return confirmar('Excluir este cliente e suas simulações?')">
+                                    <button class="botao pequeno perigo" type="submit">Excluir</button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 </tbody>

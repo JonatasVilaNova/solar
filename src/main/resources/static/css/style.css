@@ -67,7 +67,7 @@ h2 { font-size: 1.25rem; margin: 24px 0 12px; }
 .botao:hover { background: var(--primaria-escura); color: #fff; }
 .botao.secundario { background: transparent; border: 1px solid var(--borda); color: var(--texto); }
 .botao.secundario:hover { background: #eef1ec; color: var(--texto); }
-.botao.perigo { background: var(--perigo); color: #fff; }
+.botao.perigo { background: var(--perigo); color: #fff; font-family: inherit; }
 .botao.pequeno { padding: 5px 10px; font-size: .85rem; }
 
 /* Hero e cards */
